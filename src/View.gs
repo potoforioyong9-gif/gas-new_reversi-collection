@@ -34,3 +34,25 @@ function renderBoard(board) {
     sheet.setColumnWidth(2+i,cellSize);
   }
 }
+
+function animateInitialPieces(sheet,placements,delayMs){
+  const startRow=2;//B2標準
+  const startCol=2;
+  const wait=delayMs || 180;
+
+  placements.forEach(p=>{
+    const cell = sheet.getRange(startRow+p.row,startCol+p.col);
+    const mark = p.value === 1 ? "●" : "○";
+
+    //置く直前のちょっとした強調（任意）
+    cell.setBackground("#43a047");
+    SpreadsheetApp.flush();
+    Utilities.sleep(Math.floor(wait/2));
+
+    //コマを置いて元の緑に戻す
+    cell.setValue(mark);
+    cell.setBackground("#2e7d32");
+    SpreadsheetApp.flush();
+    Utilities.sleep(wait);
+  })
+}
