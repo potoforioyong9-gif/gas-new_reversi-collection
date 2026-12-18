@@ -16,5 +16,21 @@ function renderBoard(board) {
   range.setHorizontalAlignment("center");
   range.setVerticalAlignment("middle");
   range.setFontSize(24);
-  range.setFontColor("#000000")
+  range.setFontColor("#000000");
+  range.setBorder(
+    true,//top
+    true,//left
+    true,//bottom
+    true,//right
+    true,//vertical(縦の区切り線)
+    true,//horizontal(横の区切り線)
+    "#1b5e20",//線の色(少し濃い緑)
+    SpreadsheetApp.BorderStyle.SOLID
+  );
+
+  const cellSize=48;
+  for(let i=0;i<8;i++){
+    sheet.setRowHeight(2+i,cellSize);
+    sheet.setColumnWidth(2+i,cellSize);
+  }
 }
